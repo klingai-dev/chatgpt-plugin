@@ -2,6 +2,8 @@
 
 Generate images, edit reference images, create videos, and check credits and task progress from your chat. This branch (`main`) uses Kling AI Global accounts. For a China-region account, use the [`cn` branch](https://github.com/klingai-dev/chatgpt-plugin/tree/cn).
 
+For creative requests, including text-only plans, the plugin first discovers the available tools and checks the remote workflow catalog. If tool discovery is incomplete, it keeps the brief so work can resume when the connection is ready.
+
 ## Choose how to connect
 
 | Client | Setup |
