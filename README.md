@@ -63,6 +63,10 @@ If the link does not open a gallery entry in your VS Code setup, run **Chat: Ope
 
 If you run out of credits, top up the same Kling AI account and return to the original chat. Say “Continue the previous task.” The assistant checks any existing task before considering a new submission. [More examples and model capabilities](<plugins/Kling AI/README.md>)
 
+### Kling Image 4.0 in the Global plugin
+
+As of November 30, 2026, the live Global MCP tool list exposes Kling Image 4.0 (`kling-image-v4_0`) as the default model for `text_to_image`. The current tool specification advertises 2K output and up to 9 images per request; available models and settings can vary by account and may change. Ask the plugin to inspect the connected account’s current model list before generating. The public [Image 4.0 release note](https://kling.ai/release-note/release-notes/Kling_Image_4) describes capabilities across Kling, but do not assume every web or API setting is exposed through this MCP client.
+
 If the plugin is connected but its tools are missing, refresh the app or open a new chat and repeat the connection check. [Connection and task troubleshooting](<plugins/Kling AI/skills/kling-ai/references/troubleshooting.md>)
 
 ## Development
