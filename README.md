@@ -21,7 +21,7 @@ Choose one setup method per client. [Official Kling MCP & CLI guide](https://kli
 
    > Clone the main branch of https://github.com/klingai-dev/chatgpt-plugin, open the repository folder, and guide me through installing Kling AI from the Plugins Directory and connecting my Kling AI Global account. Then check the connection and credit balance without generating anything.
 
-2. Open the repository folder in the desktop app and restart the app to load the repository's marketplace. In the **Plugins Directory**, choose the **Kling AI** marketplace, then install and enable **Kling AI**.
+2. Open the repository folder in the desktop app and restart the app to load the repository's marketplace. In the **Plugins Directory**, choose the **Kling AI** marketplace, then install and enable **Kling AI**. You can also open the [Kling AI listing in the ChatGPT Plugins Directory](https://chatgpt.com/plugins/plugins_6a86c3ff68a08191be42add5a9567875) directly.
 3. Open the plugin details and follow the connection prompt. Sign in to Kling AI Global and approve access on the Kling AI page. Return to the app and select **Kling AI** in a new chat. [OpenAI desktop plugin setup](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
 
 ### Codex CLI
