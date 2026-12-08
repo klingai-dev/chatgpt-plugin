@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kling-ai",
-  "version": "1.0.0",
-  "description": "Generate and edit images, create videos from text and reference media, and check your Kling AI credits and generation progress.",
+  "version": "1.1.0",
+  "description": "使用可灵 AI 创作图片、视频和音频，编辑参考图与专业音频作品，并查看灵感值和任务进度。",
   "author": {
     "name": "Kling AI",
     "url": "https://klingai.com"
@@ -16,14 +16,15 @@
     "text-to-video",
     "image-to-video",
     "mcp",
-    "ChatGPT"
+    "ChatGPT",
+    "text-to-audio"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Kling AI",
-        "shortDescription": "Create images and videos",
-        "longDescription": "Create images and videos with Kling AI (可灵AI). Kling Image 4.0 supports text-to-image, reference-image editing, and connected image series, with native resolution up to 8K. Create product photos, posters, portraits, social media content, and videos with one or more shots. Kling 4.0 supports text-to-video, image-to-video with first, last, and intermediate keyframes, and Omni-Ref with images, videos, audio, and reusable subjects (Elements). It produces 3–30 second videos at 720p. Eligible accounts can request 1080p or 4K with optional HDR when supported by the connected model. Kling 4.0 Flash is optimized for speed and produces 3–20 second videos at 720p from text, a single first-frame image, or Omni-Ref with images, videos, and Elements. Both Omni-Ref models support smart shot splitting and a choice between synchronized sound generation and source-video sound retention. Use models with motion control to transfer a saved motion or a reference video to a subject image. Upload reference images, videos, and audio, manage Elements, browse the motion library, check your credit balance, and track generation progress. A connected Kling AI account is required. Generation uses Kling AI credits. Model availability and supported settings vary by account.",
+        "shortDescription": "创作图片、视频和音频",
+        "longDescription": "使用可灵图片 4.0 文生图、编辑参考图或创作最高 8K 的连续组图。可灵 4.0 支持文生视频、首尾帧和中间关键帧，以及结合图片、视频、音频和主体的全能参考。可生成 3–30 秒的 720p 视频；符合条件的账号和模型支持 1080p 或 4K，并可选择 HDR。可灵 4.0 Flash 适合从文本、单张首帧或全能参考（图片、视频、主体）快速生成 3–20 秒的 720p 视频。两种全能参考模型均支持智能分镜，可选择生成同步声音或保留素材视频原声。动作控制可将已存动作或参考视频中的动作迁移到主体图片。可灵音频 1.0 可生成对白、音效与音乐。符合条件的专业模式作品可继续编辑并下载 MP3 或 WAV 四轨压缩包。可上传参考素材，管理主体、浏览动作库、查询灵感值和生成进度。生成会消耗已连接账号的灵感值，实际能力以该账号为准。",
         "developerName": "Kling AI",
         "category": "Creativity",
         "capabilities": [

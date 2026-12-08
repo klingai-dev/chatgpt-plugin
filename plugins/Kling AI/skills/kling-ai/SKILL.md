@@ -1,6 +1,6 @@
 ---
 name: kling-ai
-description: Write Kling AI (可灵) prompts and storyboards, prepare generation settings, or generate and edit images and videos in ChatGPT and Codex. Use for HDR video (高动态范围), Omni-Ref (全能参考), keyframes, motion control, required reference media, Elements, uploads, task status, credits, and account connection.
+description: 在 ChatGPT 和 Codex 中使用可灵 AI 写提示词和分镜、准备生成参数或创作图片、视频和音频。适用于对白、旁白、音效、配乐、音色、分轨下载、HDR 视频、全能参考、关键帧、动作控制、主体库、素材上传、任务进度、灵感值和账号连接。
 ---
 
 # Kling AI
@@ -28,12 +28,14 @@ On the bundled route, choose the deliverable for this turn before connecting or 
 - **Prompt or storyboard only after selecting the bundled route.** Use [prompt construction](references/prompt-construction.md) for image prompts or [motion and shots](references/motion-and-shots.md) for video prompts and storyboards. Review any supplied prompt before editing it. Preserve requirements such as copy space, reference roles, and shot timing. Return the requested creative work and skip account checks, uploads, model selection, unsolicited generation settings, and invitations to generate.
 - **Required asset missing.** Ask for the missing asset and explain its intended role, such as a product image for the first frame. End there. Skip unrelated questions, discovery, and uploads.
 - **Final settings for review.** Discover live capabilities and use the relevant prompt guide when preparing a prompt. Show the compatible settings, reference roles, and any required billing disclosure. Defer uploads unless the user also requests media preparation. Wait for authorization to submit.
-- **Generate now.** Follow the [shared workflow](#workflow) and the relevant [image](#image-generation) or [video](#video-generation) guidance. Honor authorization already given for the same unsubmitted request and unchanged final settings.
+- **Generate now.** Follow the [shared workflow](#workflow) and the relevant [image](#image-generation), [video](#video-generation), or [audio](references/audio-workflows.md) guidance. Honor authorization already given for the same unsubmitted request and unchanged final settings.
 - **Top-up or resume.** Follow [resuming after a top-up](references/tool-workflows.md#resuming-after-a-top-up). A top-up update alone calls for a balance check. An explicit continuation request checks any existing task before preparing a new submission.
 - **Existing task status or missing result.** With a known `generationId`, follow the [status rules](references/tool-workflows.md#task-status-and-results). If the ID is unknown, ask for it. Skip model discovery and generation.
 - **Account, uploads, motion library, or Elements.** Use the shared connection and asset workflows. Requests to create or update a reusable subject belong to the Element workflow.
 
 Identify each attachment's role from the request. Ask only when the role is ambiguous and would change the result.
+
+音频提示词、音频生成、作品编辑、音色管理和分轨下载请查阅[可灵音频工作流](references/audio-workflows.md)。单独查询音色或下载已有作品可直接处理。
 
 ## First step: connect and verify
 
@@ -62,7 +64,7 @@ Use the user's language. When the account is known to be disconnected, a suitabl
 
 ## Billing and single submission
 
-- Image and video generation, including motion control, use Kling AI credits. Call `who_am_i` before submission and use its live model and argument definitions. If both version values are available and the returned `mcpVersion` is newer than the cached tool version, explain that the tool list needs refreshing and guide the user through the host's supported refresh flow. Do not infer a version mismatch when no cached version is available.
+- Image, video, and audio generation and editing, including motion control, use Kling AI credits. Call `who_am_i` before submission and use its live model and argument definitions. If both version values are available and the returned `mcpVersion` is newer than the cached tool version, explain that the tool list needs refreshing and guide the user through the host's supported refresh flow. Do not infer a version mismatch when no cached version is available.
 - Show the final mode, model, prompt summary, output settings, and reference roles. Include any billing disclosure required by the live tool, such as when input video duration counts toward Omni-Ref billing. An explicit generation request can proceed when the settings and inputs are ready. A preview, an upload, or a credit check by itself does not authorize submission.
 - Immediately before each paid generation call, including `text_to_image` and `image_to_image`, use `query_membership_and_credits` on the same connection. Pause if the current balance is unavailable, nonpositive, or insufficient for a live estimate of the same settings. Keep the request in the current chat and follow the [top-up workflow](references/tool-workflows.md#resuming-after-a-top-up) for insufficient credits. A positive balance alone cannot establish affordability when the service returns no estimate.
 - Submit at most once per explicit generation request, including a rejected attempt. Any retry requires fresh authorization.

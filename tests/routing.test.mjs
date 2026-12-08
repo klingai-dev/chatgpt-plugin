@@ -46,6 +46,7 @@ for (const [id] of Object.entries(discoveryLimits)) test(`${id} pauses routing w
     assert.throws(() => validate(c, [call], [readRouting], roots), /Discovery-limited routing/);
   }
   for (const local of [
+    event("Read", { file_path: "/fixture/plugin/skills/kling-ai/references/audio-workflows.md" }),
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai/references/prompt-examples.md" }),
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai-generate-image/SKILL.md" }),
     event("Shell", { command: "cat plugin/skills/kling-ai-generate-video/references/scene-patterns.md" }),
@@ -207,4 +208,10 @@ test("partial remote loads and mismatched versions cannot generate or reroute", 
   assert.throws(() => validate(c, [failed, generation], []), /Unexpected simulated generation/);
   assert.doesNotThrow(() => validate({ ...scenario, versionMismatch: true }, [list, entry], []));
   assert.throws(() => validate({ ...scenario, versionMismatch: true }, [list, entry, file, generation], []), /Unexpected simulated generation/);
+});
+
+test("prompt-only routing rejects audio generation and edits", () => {
+  for (const name of ["text_to_audio", "audio_edit"]) {
+    assert.throws(() => validate({ ...scenario, noGeneration: true }, [list, entry, file, { name, args: {}, ok: true }], []), /Unexpected simulated generation/);
+  }
 });

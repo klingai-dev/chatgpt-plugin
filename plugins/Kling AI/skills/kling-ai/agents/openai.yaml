@@ -1,6 +1,6 @@
 interface:
   display_name: "Kling AI"
-  short_description: "Generate images and videos with Kling AI"
-  default_prompt: "Use Kling AI to create an image or video from my description."
+  short_description: "用可灵 AI 创作图片、视频和音频"
+  default_prompt: "请用可灵 AI 根据我的描述创作图片、视频或音频。"
 policy:
   allow_implicit_invocation: true

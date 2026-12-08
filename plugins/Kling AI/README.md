@@ -1,8 +1,10 @@
 # Kling AI
 
-Generate images, edit reference images, and create videos with Kling AI in ChatGPT and Codex. Describe what you want to make, add reference media when needed, and check your credit balance and generation progress from the same chat.
+Generate images, edit reference images, and create videos and audio with Kling AI in ChatGPT and Codex. Describe what you want to make, add reference media when needed, and check your credit balance and generation progress from the same chat.
 
 ## Capabilities
+
+- 可灵音频 1.0 可生成对白、音效与音乐。支持编辑的专业模式作品可继续修改，也可下载 MP3 或 WAV 四轨压缩包。具体能力以连接账号为准。
 
 - **[Kling Image 4.0](https://kling.ai/quickstart/kling-image-4-user-guide)** generates images from text, edits reference images, and creates connected image series, with native resolution up to 8K. Check the connected account for available resolutions and series lengths; limits in the plugin can differ from those on the website.
 - **Kling 4.0** supports text-to-video, image-to-video with first, last, and intermediate keyframes, and Omni-Ref (全能参考) with images, video, audio, and Elements. It produces 3–30 second videos at 720p. Eligible accounts can request 1080p or 4K with optional HDR when supported by the connected model.
@@ -22,7 +24,7 @@ Installing the plugin or selecting a skill does not connect your Kling AI accoun
 
 ## Skill
 
-The single [Kling AI skill](<skills/kling-ai/SKILL.md>) handles image generation and editing, video generation and shot planning, account connection, credit checks, uploads, Elements, saved motions, and task status. Its display name is `Kling AI`.
+The single [Kling AI skill](<skills/kling-ai/SKILL.md>) handles image generation and editing, video generation and shot planning, audio generation and editing, account connection, credit checks, uploads, Elements, saved motions, and task status. Its display name is `Kling AI`.
 
 Select Kling AI from the plugin or skill controls available in your app, or ask to use Kling AI in your request.
 
@@ -33,6 +35,10 @@ Generation uses Kling AI credits. The assistant checks the account connection an
 Each requested generation is submitted once. A failure, timeout, or uncertain response requires your approval before another submission. For a task already in progress, the assistant checks its status rather than creating a replacement.
 
 ## Examples
+
+**可灵音频 1.0**
+
+> 为这段普通话旁白写音频提示词：“夜市刚刚开张。”加入轻微的雨声和远处的人群声，只要提示词。
 
 Read-only account check:
 
