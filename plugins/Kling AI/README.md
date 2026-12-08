@@ -1,8 +1,10 @@
 # Kling AI
 
-Generate images, edit reference images, and create videos with Kling AI in ChatGPT and Codex. Describe what you want to make, add reference media when needed, and check your credit balance and generation progress from the same chat.
+Generate images, edit reference images, and create videos and audio with Kling AI in ChatGPT and Codex. Describe what you want to make, add reference media when needed, and check your credit balance and generation progress from the same chat.
 
 ## Capabilities
+
+- Kling Audio 1.0 can generate dialogue, sound effects and music. Eligible professional works can be edited and downloaded as four-track MP3 or WAV archives. Availability depends on your connected account.
 
 - **[Kling Image 4.0](https://kling.ai/quickstart/kling-image-4-user-guide)** generates images from text, edits reference images, and creates connected image series, with native resolution up to 8K. Check the connected account for available resolutions and series lengths; limits in the plugin can differ from those on the website.
 - **Kling 4.0** supports text-to-video, image-to-video with first, last, and intermediate keyframes, and Omni-Ref (全能参考) with images, video, audio, and Elements. It produces 3–30 second videos at 720p. Eligible accounts can request 1080p or 4K with optional HDR when supported by the connected model.
@@ -22,7 +24,7 @@ Installing the plugin or selecting a skill does not connect your Kling AI accoun
 
 ## Skill
 
-The single [Kling AI skill](<skills/kling-ai/SKILL.md>) handles image generation and editing, video generation and shot planning, account connection, credit checks, uploads, Elements, saved motions, and task status. Its display name is `Kling AI`.
+The single [Kling AI skill](<skills/kling-ai/SKILL.md>) handles image generation and editing, video generation and shot planning, audio generation and editing, account connection, credit checks, uploads, Elements, saved motions, and task status. Its display name is `Kling AI`.
 
 Select Kling AI from the plugin or skill controls available in your app, or ask to use Kling AI in your request.
 
@@ -33,6 +35,10 @@ Generation uses Kling AI credits. The assistant checks the account connection an
 Each requested generation is submitted once. A failure, timeout, or uncertain response requires your approval before another submission. For a task already in progress, the assistant checks its status rather than creating a replacement.
 
 ## Examples
+
+**Kling Audio 1.0**
+
+> Write an audio prompt for the line “The market is open.” Add light rain and distant chatter. Return only the prompt.
 
 Read-only account check:
 

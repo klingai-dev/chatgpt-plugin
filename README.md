@@ -1,8 +1,10 @@
 # Kling AI for ChatGPT and Codex
 
-Generate images, edit reference images, create videos, and check credits and task progress from your chat. This branch (`main`) uses Kling AI Global accounts. For a China-region account, use the [`cn` branch](https://github.com/klingai-dev/chatgpt-plugin/tree/cn).
+Generate images, edit reference images, create videos and audio, and check credits and task progress from your chat. This branch (`main`) uses Kling AI Global accounts. For a China-region account, use the [`cn` branch](https://github.com/klingai-dev/chatgpt-plugin/tree/cn).
 
 For creative requests, including text-only plans, the plugin first discovers the available tools and checks the remote workflow catalog. If tool discovery is incomplete, it keeps the brief so work can resume when the connection is ready.
+
+Kling Audio 1.0 can generate dialogue, sound effects and music. Eligible professional works can be edited and downloaded as four-track MP3 or WAV archives. Availability depends on your connected account.
 
 ## Choose how to connect
 
