@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Audio"
+  short_description: "Generate and edit audio, voices, and stems with Kling AI"
+  default_prompt: "Use Kling AI to write an audio prompt or generate audio from my brief."
+policy:
+  allow_implicit_invocation: true

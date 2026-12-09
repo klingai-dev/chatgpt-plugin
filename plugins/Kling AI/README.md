@@ -22,11 +22,16 @@ Generate images, edit reference images, and create videos and audio with Kling A
 
 Installing the plugin or selecting a skill does not connect your Kling AI account. Keep passwords and other credentials on the sign-in page; do not paste them into chat. For missing tools, expired authorization, or failed sign-in, follow [connection troubleshooting](<skills/kling-ai/references/troubleshooting.md>).
 
-## Skill
+## Skills
 
-The single [Kling AI skill](<skills/kling-ai/SKILL.md>) handles image generation and editing, video generation and shot planning, audio generation and editing, account connection, credit checks, uploads, Elements, saved motions, and task status. Its display name is `Kling AI`.
+The plugin includes four coordinated skills under `skills/`:
 
-Select Kling AI from the plugin or skill controls available in your app, or ask to use Kling AI in your request.
+- [Kling AI](<skills/kling-ai/SKILL.md>) (`kling-ai`) — core router, account connection, credit checks, uploads, Elements, saved motions, and task status.
+- [Kling AI Image](<skills/kling-ai-generate-image/SKILL.md>) (`kling-ai-generate-image`) — image prompt construction, editing, and connected image series.
+- [Kling AI Video](<skills/kling-ai-generate-video/SKILL.md>) (`kling-ai-generate-video`) — shot planning, Omni-Ref, HDR video, keyframes, and motion control.
+- [Kling AI Audio](<skills/kling-ai-generate-audio/SKILL.md>) (`kling-ai-generate-audio`) — Kling Audio 1.0 generation and editing, voice library, and MP3/WAV stem downloads.
+
+Select Kling AI (or a specialized skill) from the plugin or skill controls available in your app, or ask to use Kling AI in your request.
 
 ## What to expect
 

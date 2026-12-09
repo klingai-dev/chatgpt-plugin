@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Image"
+  short_description: "Write prompts and generate or edit images with Kling AI"
+  default_prompt: "Use Kling AI to create or edit an image from my brief."
+policy:
+  allow_implicit_invocation: true

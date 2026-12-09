@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Video"
+  short_description: "Plan shots and generate videos with Kling AI"
+  default_prompt: "Use Kling AI to plan shots or generate a video from my brief."
+policy:
+  allow_implicit_invocation: true
