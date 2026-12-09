@@ -46,7 +46,7 @@ Read-only account check:
 
 **Kling Image 4.0 image series**
 
-> Kling Image 4.0: 3 linked 8K images of one red panda in a retro spacesuit: exit the station, pass a window, face blue Earth.
+> Kling Image 4.0: 3 linked images of one red panda in a retro spacesuit: exit the station, pass a window, face blue Earth.
 
 **Text-to-video with Kling 4.0**
 
@@ -54,7 +54,7 @@ Read-only account check:
 
 **HDR video with Kling 4.0**
 
-> Use Kling 4.0 to generate a 5-second 4K HDR video of sunlight breaking through clouds over the ocean. Keep the camera still as the light moves across the waves.
+> Use Kling 4.0 to generate a 5-second 1080p HDR video of sunlight breaking through clouds over the ocean. Keep the camera still as the light moves across the waves.
 
 **First-frame video with Kling 4.0 Flash**
 

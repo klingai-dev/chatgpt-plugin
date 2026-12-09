@@ -30,6 +30,11 @@ Do not substitute an API key, manually pasted token, custom callback, or an unre
 - If tools remain missing, report a plugin loading or connection problem and the observed non-sensitive error. Keep the same global endpoint, `https://kling.ai/mcp/plugin`; do not switch regions, attach an unrelated app, edit credentials, or register another server.
 - A CLI server list is a diagnostic aid, not proof that a plugin connection works. A successful authenticated `who_am_i` response is the connection check.
 
+## Gradual rollout or account eligibility
+
+- If an audio or voice tool (`text_to_audio`, `audio_edit`, `voice_*`) or `VOICE_ID` input in `omni_ref_video` is absent from complete `tools/list` / `who_am_i` declarations, `who_am_i` returns no models for it, or the server returns a rollout, allowlist, or account-permission refusal, treat it as gradual rollout rather than an authentication error.
+- Explain clearly that the feature is rolling out gradually and is not yet enabled for the connected account, then stop. Do not ask the user to re-login, switch region or channel, retry the call, or submit `feedback`.
+
 ## Parameter or specification validation
 
 - Refresh `tools/list` and `who_am_i` on the same connection. Check the actual request for a nonblank top-level `model`, required `arguments[]` entries such as `prompt`, and required `inputs[]` slots. `image_1` and `first_image` are distinct slots. Use the exact field names and enum values for the selected tool and model.

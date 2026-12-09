@@ -10,9 +10,9 @@ Compare compatible dedicated video and Omni-Ref tools using the [live discovery 
 
 ## HDR output
 
-- Call `who_am_i` and inspect the relevant `text_to_video`, `image_to_video`, or `omni_ref_video` model. Use standard Kling 4.0 (`kling-video-v4_0`) when the live model declares HDR at the requested resolution and the account meets any stated access conditions.
-- For 4K HDR, put both `{"name":"hdr","value":"hdr"}` and `{"name":"resolution","value":"4k"}` in `arguments`. Use `1080p` as the resolution value for 1080p HDR. The default HDR mode is `none`, so either resolution alone leaves HDR off. If the user requests HDR without a resolution, apply the video quality defaults among supported HDR resolutions.
-- HDR requires 1080p or 4K. Kling 4.0 Flash is limited to 720p SDR. If the requested settings conflict or the connected account does not expose the combination, explain the limit before submission and let the user choose any change.
+- Call `who_am_i` and inspect the relevant `text_to_video`, `image_to_video`, or `omni_ref_video` model. Do not assume video `4k` is supported—defer to the model's live `who_am_i` declarations for supported HDR resolutions (for example `1080p`, or another live-declared HDR resolution). Use standard Kling 4.0 (`kling-video-v4_0`) when the live model declares HDR at the requested resolution and the account meets any stated access conditions.
+- Put both `{"name":"hdr","value":"hdr"}` and a compatible live-declared `resolution` (such as `1080p`, or `4k` only if declared by `who_am_i`) in `arguments`. The default HDR mode is `none`, so passing resolution alone leaves HDR off. If the user requests HDR without a resolution, apply the video quality defaults among live-declared HDR resolutions (preferring `1080p` when supported).
+- Kling 4.0 Flash is limited to 720p SDR. If the user requests an unsupported resolution such as `4K`, or if the requested HDR/resolution combination conflicts or is not exposed by the connected account, explain the live limit before submission and ask the user before changing resolution (never silently downgrade).
 - If a video supplied for Omni-Ref or editing is known to be HDR, ask for an SDR copy before using it as an input.
 
 ## Sound and shot requirements
@@ -25,7 +25,7 @@ Compare compatible dedicated video and Omni-Ref tools using the [live discovery 
 
 - Identify each reference's intended role: start frame, end frame, identity, product, style, video, or audio. Use only the selected model's declared input names and types. Do not reuse a model name or argument from another tool unless the current tool also declares it.
 - For a named Element, list and resolve its real ID, then call `element_get`. Follow [asset workflows](asset-workflows.md#using-elements-in-generation) for both the structured `elements` binding and prompt reference. Verify resource-type support; an Element does not replace a required image.
-- Put audio in the model-declared audio input slot. Distinguish music, rhythm, or another supported reference purpose. An audio reference and generated-sound controls are separate settings; enabling sound does not supply audio or guarantee voice cloning or exact dialogue.
+- Put audio in the model-declared audio input slot. Distinguish music, rhythm, or another supported reference purpose. An audio reference and generated-sound controls are separate settings; enabling sound does not supply audio or guarantee voice cloning or exact dialogue. Before binding `VOICE_ID` in `omni_ref_video`, check live `tools/list` and `who_am_i` to confirm `VOICE_ID` input support; if unavailable or refused due to gradual rollout, allowlist, or account permission, explain that the feature is rolling out gradually and is not yet enabled for this account, then stop (no re-login, no region/channel switch, no retry, no `feedback`).
 - Check required inputs, per-type limits, combined limits, durations, and mutually exclusive settings. Preserve every user-required reference; if the combination is unsupported, explain the restriction before submission.
 - Reuse accepted attachment references or complete the live upload workflow. Never submit a local path or invent a media URL.
 
