@@ -60,6 +60,7 @@ Use the user's language. When the account is known to be disconnected, a suitabl
 
 - Discover the full tool schemas through the host. Read all relevant pages before concluding a tool is absent. Compare `text_to_video` and `omni_ref_video` for text-driven video, and `image_to_video` and `omni_ref_video` for image-driven video, when present. Consider the tool named by the user and use `motion_control` for motion transfer.
 - Query `who_am_i` for all relevant candidates. Use the `tools` filter only when declared by its live schema. Use only model names or aliases returned for the chosen tool and account. If the connection check already returned the relevant definitions, reuse them while current.
+- 调用 `text_to_audio`、`audio_edit`、`voice_*` 或在 `omni_ref_video` 中绑定 `VOICE_ID` 之前（尤其是 `voice_create` 之前，避免不必要地上传本地文件），先检查实时 `tools/list` 与 `who_am_i`，确认当前连接账号已具备该工具、兼容模型及 `VOICE_ID` 输入能力。若完整声明中缺少该工具、`who_am_i` 未返回该工具的可用模型，或服务端返回灰度/白名单/权限拒绝，说明该功能正在逐步放量、当前账号暂未开通并停止（不要重新登录、不要切换地区或渠道、不要重试、不要调用 `feedback`）。
 - Match the user's model restriction, output settings, sound, shot requirements, and reference roles to the same tool/model pair before ranking candidates or uploading media. Match Kling Image 4.0, Kling 4.0, and Kling 4.0 Flash by their full model names or declared aliases. When no pair fits, report the unmet requirement and stop. If discovery fails, resolve the actual connection or tool-loading issue first.
 
 ## Billing and single submission
@@ -92,8 +93,8 @@ Apply these defaults only during generation preparation, when the user did not s
 
 - Image model: prefer the selected tool's live `defaultModel` when it supports the request. If the user explicitly requests the default, validate the request against that model's live capabilities and explain any unsupported settings. Otherwise, choose another compatible model when the default does not fit.
 - Video model: prefer a compatible Kling 4.0 model on `omni_ref_video` when the user leaves the model open. If it does not fit, use a compatible live default or another compatible full-quality model. Prefer Flash or another speed-focused or low-cost model when the user prioritizes drafts, speed, or credit savings and the model fits the request.
-- Image resolution: prefer `2k` for normal delivery, `4k` for commercial work, advertising, fine materials, or crop-heavy post-production, and `1k` only for drafts or speed. Never lower a higher live default.
-- Video resolution: prefer `1080p` for normal delivery and `4k` for supported commercial, large-screen, or post-production work. Use `720p` for drafts, speed, cost, or model limitations. Never lower a higher live default.
+- Image resolution: 以所选模型在 `who_am_i` 中的实时声明为准，不要假定支持 `8k` 或更高分辨率。在实时声明的选项中，常规交付优先 `2k`，商业、广告、精细材质或重度裁切后期在支持时选 `4k`，草图或追求速度才用 `1k`；不要主动降低更高的实时默认值。若用户明确要求当前不支持的分辨率（如 `8K`），先说明限制并征求用户同意后再调整，绝不静默降级。
+- Video resolution: 以所选模型在 `who_am_i` 中的实时声明为准，不要假定支持 `4k`。在实时声明的选项中，常规交付优先 `1080p`（仅在当前账号和模型声明支持时，商业、大屏或后期场景可选 `4k`）；草图、速度、成本或模型限制时用 `720p`；不要主动降低更高的实时默认值。若用户明确要求当前不支持的分辨率（如 `4K`），先说明限制并征求用户同意后再调整，绝不静默降级。
 - Output count: generate one result unless the user requests more.
 - Duration: use about 5 seconds for one action or shot, about 10 seconds for dialogue, a complete product action, or two connected beats, and longer only when supported and narratively necessary.
 - Aspect ratio: use `9:16` for vertical shorts, `1:1` for square feeds, and `16:9` for landscape ads or web. For image-to-video without a requested ratio, preserve the first-frame composition unless the live tool requires a ratio. Pass an explicitly requested ratio when supported, including with a first frame.
@@ -105,7 +106,7 @@ Read [prompt construction](references/prompt-construction.md) to review or write
 - Use `text_to_image` for a new image. Use `image_to_image` when source media controls identity, product structure, composition, editable content, or style. An attachment alone does not determine the mode.
 - Resolve missing requirements that materially affect the result: subject, destination and aspect ratio, required copy, reference roles, protected facts, or output count.
 - For a connected image series, require explicit series support and the requested count in one task. A batch of variants of one composition is a different mode. Use the live limits and explain any unsupported requirement before submission.
-- For Kling Image 4.0, look for `kling-image-v4_0` in `who_am_i` on the appropriate image tool. For a three-image 8K series, bind `story_mode=true`, `imageCount=3`, and `img_resolution=8k` as structured arguments when the same live model declares that combination. Use the model’s own count rules; some older series modes infer the count from the prompt.
+- For Kling Image 4.0, look for `kling-image-v4_0` in `who_am_i` on the appropriate image tool. 生成 3 张连续组图时，绑定 `story_mode=true` 和 `imageCount=3`，且仅在同一个实时模型声明支持该分辨率时才传入目标 `img_resolution`。不要假定支持 `8k`；若用户要求不支持的分辨率（如 `8K`），先说明限制并征求用户同意后再调整，绝不静默降级。Use the model’s own count rules; some older series modes infer the count from the prompt.
 - Upload local images when needed and bind them to the selected model's declared slots, including `image_1` when required. Use the schema's exact `inputType` value, including uppercase `URL` when declared. If an upload fails, explain the problem; do not switch to text-to-image without the user's agreement.
 - Text-to-image does not use Elements. Before using an Element with image-to-image, follow [asset workflows](references/asset-workflows.md#using-elements-in-generation), call `element_get`, and choose a model whose live schema supports `elements`. Bind the exact ID in both the prompt and structured `elements` argument.
 - State every reference image's role. For edits and variations, apply the requested changes and preserve other details; for a comparison that varies one feature, keep the rest consistent.
@@ -131,6 +132,7 @@ Before the shared single-submission workflow, prepare the mode, model, prompt su
 ## Failure behavior
 
 - Unauthorized: follow the first-step connection flow and [host-specific troubleshooting](references/troubleshooting.md). Never submit a generation to test authorization, attach an unrelated app, add another server, or copy credentials.
+- 灰度放量或账号权限拒绝：若音频或音色工具（`text_to_audio`、`audio_edit`、`voice_*`）或 `VOICE_ID` 输入未出现在完整的 `tools/list` / `who_am_i` 声明中、`who_am_i` 未返回该工具的可用模型，或服务端返回灰度/白名单/权限拒绝，直接说明该功能正在逐步放量、当前账号暂未开通并停止（不要重新登录、不要切换地区或渠道、不要重试、不要调用 `feedback`）。
 - Unsupported argument or resource error: follow [parameter validation](references/troubleshooting.md#parameter-or-specification-validation) or [upload and reference troubleshooting](references/troubleshooting.md#upload-or-reference-failure). Preserve the original prompt, mode, and reference roles when correcting a rejected field.
 - Insufficient credits: preserve the original request and follow [resuming after a top-up](references/tool-workflows.md#resuming-after-a-top-up).
 - Provider failure: report the redacted provider message and any confirmed task ID. If the submission outcome is unclear, follow [submission troubleshooting](references/troubleshooting.md#submission-timeout-or-lost-response).

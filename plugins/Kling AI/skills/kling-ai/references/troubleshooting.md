@@ -30,6 +30,11 @@ Do not substitute an API key, manually pasted token, custom callback, or an unre
 - If tools remain missing, report a plugin loading or connection problem and the observed non-sensitive error. Keep the same China endpoint, `https://klingai.com/mcp/plugin`; do not switch regions, attach an unrelated app, edit credentials, or register another server.
 - A CLI server list is a diagnostic aid, not proof that a plugin connection works. A successful authenticated `who_am_i` response is the connection check.
 
+## 灰度放量或账号暂未开通
+
+- 若音频或音色工具（`text_to_audio`、`audio_edit`、`voice_*`）或 `omni_ref_video` 中的 `VOICE_ID` 输入未出现在完整的 `tools/list` / `who_am_i` 声明中、`who_am_i` 未返回该工具的可用模型，或服务端返回灰度、白名单或账号权限拒绝，请按灰度放量处理，不要误判为登录或授权失败。
+- 向用户说明该功能正在逐步放量、当前账号暂未开通，然后停止。不要要求重新登录、不要切换地区或渠道、不要重试，也不要调用 `feedback`。
+
 ## Parameter or specification validation
 
 - Refresh `tools/list` and `who_am_i` on the same connection. Check the actual request for a nonblank top-level `model`, required `arguments[]` entries such as `prompt`, and required `inputs[]` slots. `image_1` and `first_image` are distinct slots. Use the exact field names and enum values for the selected tool and model.
