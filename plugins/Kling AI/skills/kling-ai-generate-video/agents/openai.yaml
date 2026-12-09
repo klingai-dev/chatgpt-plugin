@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Video"
+  short_description: "用可灵 AI 规划分镜并生成视频"
+  default_prompt: "请用可灵 AI 根据我的描述规划分镜或生成视频。"
+policy:
+  allow_implicit_invocation: true

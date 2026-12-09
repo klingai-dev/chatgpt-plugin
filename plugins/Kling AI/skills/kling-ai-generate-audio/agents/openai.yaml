@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Audio"
+  short_description: "用可灵 AI 生成和编辑音频、管理音色与分轨下载"
+  default_prompt: "请用可灵 AI 根据我的描述编写音频提示词或生成音频。"
+policy:
+  allow_implicit_invocation: true

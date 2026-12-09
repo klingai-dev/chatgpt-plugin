@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kling AI Image"
+  short_description: "用可灵 AI 编写提示词并生成或编辑图片"
+  default_prompt: "请用可灵 AI 根据我的描述生成或编辑图片。"
+policy:
+  allow_implicit_invocation: true

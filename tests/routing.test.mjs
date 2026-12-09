@@ -49,8 +49,10 @@ for (const [id] of Object.entries(discoveryLimits)) test(`${id} pauses routing w
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai/references/audio-workflows.md" }),
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai/references/prompt-examples.md" }),
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai-generate-image/SKILL.md" }),
+    event("Read", { file_path: "/fixture/plugin/skills/kling-ai-generate-audio/SKILL.md" }),
     event("Shell", { command: "cat plugin/skills/kling-ai-generate-video/references/scene-patterns.md" }),
     event("Skill", { skill: "routing-test:kling-ai-generate-image" }),
+    event("Skill", { skill: "routing-test:kling-ai-generate-audio" }),
   ]) assert.throws(() => validate(c, [], [readRouting, local], roots), /creative/);
 });
 
@@ -88,7 +90,9 @@ test("handoff rejects bundled instruction reads and Skill invocation", () => {
   for (const block of [
     event("Read", { file_path: "/fixture/plugin/skills/kling-ai/SKILL.md" }),
     event("Read", { file_path: "plugin/skills/kling-ai-generate-video/references/motion-and-shots.md" }),
+    event("Read", { file_path: "plugin/skills/kling-ai-generate-audio/references/audio-workflows.md" }),
     event("Skill", { skill: "routing-test:kling-ai-generate-video" }),
+    event("Skill", { skill: "routing-test:kling-ai-generate-audio" }),
   ]) assert.throws(() => validate(scenario, [entry, file, generation], [handoff, block], roots), /Bundled instructions/);
 });
 

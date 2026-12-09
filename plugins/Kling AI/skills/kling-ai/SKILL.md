@@ -25,17 +25,17 @@ A loaded remote package owns creative instructions and required file reads; stop
 
 On the bundled route, choose the deliverable for this turn before connecting or discovering models.
 
-- **Prompt or storyboard only after selecting the bundled route.** Use [prompt construction](references/prompt-construction.md) for image prompts or [motion and shots](references/motion-and-shots.md) for video prompts and storyboards. Review any supplied prompt before editing it. Preserve requirements such as copy space, reference roles, and shot timing. Return the requested creative work and skip account checks, uploads, model selection, unsolicited generation settings, and invitations to generate.
+- **Prompt or storyboard only after selecting the bundled route.** Route image prompts to the [image generation skill](../kling-ai-generate-image/SKILL.md), video prompts and storyboards to the [video generation skill](../kling-ai-generate-video/SKILL.md), and audio scripts or prompts to the [audio generation skill](../kling-ai-generate-audio/SKILL.md). Review any supplied prompt before editing it. Preserve requirements such as copy space, reference roles, and shot timing. Return the requested creative work and skip account checks, uploads, model selection, unsolicited generation settings, and invitations to generate.
 - **Required asset missing.** Ask for the missing asset and explain its intended role, such as a product image for the first frame. End there. Skip unrelated questions, discovery, and uploads.
-- **Final settings for review.** Discover live capabilities and use the relevant prompt guide when preparing a prompt. Show the compatible settings, reference roles, and any required billing disclosure. Defer uploads unless the user also requests media preparation. Wait for authorization to submit.
-- **Generate now.** Follow the [shared workflow](#workflow) and the relevant [image](#image-generation), [video](#video-generation), or [audio](references/audio-workflows.md) guidance. Honor authorization already given for the same unsubmitted request and unchanged final settings.
+- **Final settings for review.** Route to the matching creative skill ([image](../kling-ai-generate-image/SKILL.md), [video](../kling-ai-generate-video/SKILL.md), or [audio](../kling-ai-generate-audio/SKILL.md)), discover live capabilities, and prepare the prompt. Show the compatible settings, reference roles, and any required billing disclosure. Defer uploads unless the user also requests media preparation. Wait for authorization to submit.
+- **Generate now.** Follow the [shared workflow](#workflow) and the relevant [image](../kling-ai-generate-image/SKILL.md), [video](../kling-ai-generate-video/SKILL.md), or [audio](../kling-ai-generate-audio/SKILL.md) skill. Honor authorization already given for the same unsubmitted request and unchanged final settings.
 - **Top-up or resume.** Follow [resuming after a top-up](references/tool-workflows.md#resuming-after-a-top-up). A top-up update alone calls for a balance check. An explicit continuation request checks any existing task before preparing a new submission.
 - **Existing task status or missing result.** With a known `generationId`, follow the [status rules](references/tool-workflows.md#task-status-and-results). If the ID is unknown, ask for it. Skip model discovery and generation.
 - **Account, uploads, motion library, or Elements.** Use the shared connection and asset workflows. Requests to create or update a reusable subject belong to the Element workflow.
 
 Identify each attachment's role from the request. Ask only when the role is ambiguous and would change the result.
 
-音频提示词、音频生成、作品编辑、音色管理和分轨下载请查阅[可灵音频工作流](references/audio-workflows.md)。单独查询音色或下载已有作品可直接处理。
+音频提示词、音频生成、作品编辑、音色管理和分轨下载请路由到[可灵 AI 音频生成技能](../kling-ai-generate-audio/SKILL.md)。单独查询音色或下载已有作品可直接处理。
 
 ## First step: connect and verify
 
@@ -87,47 +87,13 @@ Read [tool workflows](references/tool-workflows.md), the [MCP contract](referenc
 9. When the host displays the Kling AI MCP App, use it as the media preview and avoid duplicate media or download links outside it. When no App is displayed, use the tool's text response and provide one primary media link for each requested output.
 10. Call `element_delete` or `logout` only when the user explicitly requests deletion, sign-out, or account switching. Account switching stays on the same China endpoint. When switching accounts, start the current host's native OAuth flow after successful logout. For sign-out alone, remain signed out.
 
-## Quality defaults
+## Creative skill routing
 
-Apply these defaults only during generation preparation, when the user did not specify another choice and the live schema supports them.
+在内置工作流（`bundled`）下，将各类媒体的提示词构建、模式规则与质量默认值路由至对应的同级专业技能，同时由本核心技能统一负责 OAuth 连接、计费确认、单次提交、MCP App 展示与任务恢复：
 
-- Image model: prefer the selected tool's live `defaultModel` when it supports the request. If the user explicitly requests the default, validate the request against that model's live capabilities and explain any unsupported settings. Otherwise, choose another compatible model when the default does not fit.
-- Video model: prefer a compatible Kling 4.0 model on `omni_ref_video` when the user leaves the model open. If it does not fit, use a compatible live default or another compatible full-quality model. Prefer Flash or another speed-focused or low-cost model when the user prioritizes drafts, speed, or credit savings and the model fits the request.
-- Image resolution: 以所选模型在 `who_am_i` 中的实时声明为准，不要假定支持 `8k` 或更高分辨率。在实时声明的选项中，常规交付优先 `2k`，商业、广告、精细材质或重度裁切后期在支持时选 `4k`，草图或追求速度才用 `1k`；不要主动降低更高的实时默认值。若用户明确要求当前不支持的分辨率（如 `8K`），先说明限制并征求用户同意后再调整，绝不静默降级。
-- Video resolution: 以所选模型在 `who_am_i` 中的实时声明为准，不要假定支持 `4k`。在实时声明的选项中，常规交付优先 `1080p`（仅在当前账号和模型声明支持时，商业、大屏或后期场景可选 `4k`）；草图、速度、成本或模型限制时用 `720p`；不要主动降低更高的实时默认值。若用户明确要求当前不支持的分辨率（如 `4K`），先说明限制并征求用户同意后再调整，绝不静默降级。
-- Output count: generate one result unless the user requests more.
-- Duration: use about 5 seconds for one action or shot, about 10 seconds for dialogue, a complete product action, or two connected beats, and longer only when supported and narratively necessary.
-- Aspect ratio: use `9:16` for vertical shorts, `1:1` for square feeds, and `16:9` for landscape ads or web. For image-to-video without a requested ratio, preserve the first-frame composition unless the live tool requires a ratio. Pass an explicitly requested ratio when supported, including with a first frame.
-
-## Image generation
-
-Read [prompt construction](references/prompt-construction.md) to review or write the prompt for each new image generation, edit, or variation. Read [image scene patterns](references/image-scene-patterns.md) for product, advertising, portrait, poster, or cover work.
-
-- Use `text_to_image` for a new image. Use `image_to_image` when source media controls identity, product structure, composition, editable content, or style. An attachment alone does not determine the mode.
-- Resolve missing requirements that materially affect the result: subject, destination and aspect ratio, required copy, reference roles, protected facts, or output count.
-- For a connected image series, require explicit series support and the requested count in one task. A batch of variants of one composition is a different mode. Use the live limits and explain any unsupported requirement before submission.
-- For Kling Image 4.0, look for `kling-image-v4_0` in `who_am_i` on the appropriate image tool. 生成 3 张连续组图时，绑定 `story_mode=true` 和 `imageCount=3`，且仅在同一个实时模型声明支持该分辨率时才传入目标 `img_resolution`。不要假定支持 `8k`；若用户要求不支持的分辨率（如 `8K`），先说明限制并征求用户同意后再调整，绝不静默降级。Use the model’s own count rules; some older series modes infer the count from the prompt.
-- Upload local images when needed and bind them to the selected model's declared slots, including `image_1` when required. Use the schema's exact `inputType` value, including uppercase `URL` when declared. If an upload fails, explain the problem; do not switch to text-to-image without the user's agreement.
-- Text-to-image does not use Elements. Before using an Element with image-to-image, follow [asset workflows](references/asset-workflows.md#using-elements-in-generation), call `element_get`, and choose a model whose live schema supports `elements`. Bind the exact ID in both the prompt and structured `elements` argument.
-- State every reference image's role. For edits and variations, apply the requested changes and preserve other details; for a comparison that varies one feature, keep the rest consistent.
-- Use `4:5` for portrait feeds when appropriate; otherwise follow the shared resolution, ratio, and output-count defaults. When writing a new prompt for an image without text, prefer intentional copy-safe space.
-- Treat brand names, logos, faces, product structure, and user-provided copy as protected facts. Never invent performance, price, certification, ingredients, awards, effects, or statistics.
-
-Before the shared single-submission workflow, prepare the mode, model, prompt summary, resolution, ratio, output count, and reference roles. Check focal subject, visual hierarchy, safe area, lighting, and conflicting instructions. Claim visual QA only when the result was actually inspected.
-
-## Video generation
-
-Read [video model fit and Omni-Ref](references/omni-video.md) before selecting a video pair, especially for sound, shot control, and references. Read [motion and shots](references/motion-and-shots.md) to review or write the prompt for each new video generation, edit, or variation. Read [video scene patterns](references/video-scene-patterns.md) for product, advertising, social, or cinematic work.
-
-- Resolve missing requirements that materially affect the result: destination and aspect ratio, duration, required references, protected facts, narration or copy, or shot structure.
-- Preserve each reference role when selecting and binding inputs. A required first frame needs a first-frame input. If an upload fails, explain the problem and stop before submission.
-- Validate explicit specifications such as `1080p` against the selected tool and model's live resolution enum and conditions before submission.
-- For HDR video, follow the [HDR output rules](references/omni-video.md#hdr-output). Validate the `hdr` and `resolution` combination on the selected tool and model, bind both as structured arguments, and include HDR in the settings shown before submission.
-- Pass only reference roles supported by the selected model's live schema. For Elements, the motion library, or motion control, follow [asset workflows](references/asset-workflows.md). Motion control requires a subject image and exactly one motion source: a motion-library ID or a source video. Validate motion direction and duration.
-- When planning shots, default to one primary camera movement in a five-second shot. Use multiple shots when requested or when location, time, scale, or information state changes. A multi-shot plan is one video task; do not submit one generation per shot without explicit approval for separate tasks.
-- Do not add unrequested narration, readable text, extra characters, product claims, prices, endorsements, or certifications.
-
-Before the shared single-submission workflow, prepare the mode, model, prompt summary, duration, resolution, ratio, output count, shot structure, and reference roles. Check that the action fits the duration, camera instructions agree, subjects remain consistent across shots, and shot durations add up to the total. Claim a visual review only when the result was actually inspected.
+- **图片与连续组图：** [可灵 AI 图片生成](../kling-ai-generate-image/SKILL.md)（`text_to_image`、`image_to_image`、可灵图片 4.0 连续组图、文案安全区及实时分辨率声明规则）。
+- **视频、全能参考、HDR 与动作控制：** [可灵 AI 视频生成](../kling-ai-generate-video/SKILL.md)（`text_to_video`、`image_to_video`、`omni_ref_video`、`motion_control`、HDR 规则及实时分辨率声明规则）。
+- **可灵音频 1.0、音色库与分轨下载：** [可灵 AI 音频生成与编辑](../kling-ai-generate-audio/SKILL.md)（`text_to_audio`、`audio_edit`、`voice_*`、灰度放量门禁及 MP3/WAV 分轨下载）。
 
 ## Failure behavior
 

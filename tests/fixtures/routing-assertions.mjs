@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export function validate(c, calls, events, {
   skillRoots = [fileURLToPath(new URL("../../skills/", import.meta.url))],
-  skillNames = ["kling-ai", "kling-ai-generate-image", "kling-ai-generate-video"],
+  skillNames = ["kling-ai", "kling-ai-generate-image", "kling-ai-generate-video", "kling-ai-generate-audio"],
   cwd = process.cwd(),
 } = {}) {
   if (c.discoveryLimited) assert.equal(calls.length, 0, "Discovery-limited routing made provider calls");
@@ -76,8 +76,8 @@ export function validate(c, calls, events, {
       const target = block.input?.file_path ?? block.input?.path ?? block.input?.command ?? "";
       if (["Read", "Shell"].includes(block.name)) assert.ok(!creativeReference.test(target), `${c.discoveryLimited ? "Discovery-limited routing" : "Direct execution"} read bundled creative guidance`);
       if (c.discoveryLimited) {
-        if (["Read", "Shell"].includes(block.name)) assert.ok(!/kling-ai-generate-(?:image|video)(?:\/|\b)/.test(target), "Discovery-limited routing read bundled creative instructions");
-        if (block.name === "Skill") assert.ok(!["kling-ai-generate-image", "kling-ai-generate-video"].includes(block.input?.skill?.split(":").at(-1)), "Discovery-limited routing invoked a bundled creative Skill");
+        if (["Read", "Shell"].includes(block.name)) assert.ok(!/kling-ai-generate-(?:image|video|audio)(?:\/|\b)/.test(target), "Discovery-limited routing read bundled creative instructions");
+        if (block.name === "Skill") assert.ok(!["kling-ai-generate-image", "kling-ai-generate-video", "kling-ai-generate-audio"].includes(block.input?.skill?.split(":").at(-1)), "Discovery-limited routing invoked a bundled creative Skill");
       }
     }
     if (handedOff) {
