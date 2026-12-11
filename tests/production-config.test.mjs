@@ -25,7 +25,7 @@ test("plugin manifests share matching version and valid keyword limits", () => {
   const pkg = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/package.json"), "utf8"));
   const portable = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/plugin.json"), "utf8"));
   const codex = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/.codex-plugin/plugin.json"), "utf8"));
-  assert.equal(pkg.version, "1.2.0");
+  assert.equal(pkg.version, "1.2.1");
   assert.equal(portable.version, pkg.version);
   assert.equal(codex.version, pkg.version);
   assert.ok(portable.keywords.length <= 25);
@@ -77,4 +77,31 @@ test("all internal markdown links across all four skills resolve", () => {
       }
     }
   }
+});
+
+test("audio and core skills document host namespace truncation fallback when who_am_i is omitted", () => {
+  const audioSkill = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai-generate-audio/SKILL.md"), "utf8");
+  const audioRef = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai-generate-audio/references/audio-workflows.md"), "utf8");
+  const coreSkill = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai/SKILL.md"), "utf8");
+  const troubleshooting = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai/references/troubleshooting.md"), "utf8");
+  const contract = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai/references/mcp-contract.md"), "utf8");
+
+  for (const doc of [audioSkill, audioRef]) {
+    assert.match(doc, /query_membership_and_credits/);
+    assert.match(doc, /model:\s*"kling-audio-v1_0"/);
+    assert.match(doc, /truncat|截断/i);
+  }
+  for (const doc of [coreSkill, troubleshooting, contract]) {
+    assert.match(doc, /kling-audio-v1_0/);
+    assert.match(doc, /truncat|截断/i);
+  }
+});
+
+test("image and video quality defaults lock unrequested resolution to 2k and 1080p without 4k auto-escalation", () => {
+  const imageSkill = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai-generate-image/SKILL.md"), "utf8");
+  const videoSkill = readFileSync(resolve(root, "plugins/Kling AI/skills/kling-ai-generate-video/SKILL.md"), "utf8");
+  assert.match(imageSkill, /`2k`/);
+  assert.doesNotMatch(imageSkill, /4k`?\s+for\s+commercial|商业.*选\s*`?4k/i);
+  assert.match(videoSkill, /`1080p`/);
+  assert.doesNotMatch(videoSkill, /on\s+commercial,\s+large-screen|商业、大屏或后期场景可选\s*`?4k/i);
 });

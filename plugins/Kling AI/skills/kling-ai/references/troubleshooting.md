@@ -6,7 +6,7 @@ Installing Kling AI and selecting a skill are separate from connecting a Kling A
 
 1. In the current host, open the installed Kling AI plugin's details and check that it is enabled. Follow its account-connection or reauthorization prompt. Use the native connection action directly when the host exposes one; otherwise guide the user through it. Button labels vary by host and language: name a specific control only when observed or documented for that interface.
 2. Sign in to the intended Kling AI account on the provider page, approve the requested access, and return to the chat. The assistant must not collect credentials or complete consent on the user's behalf.
-3. Discover tools again and call only `who_am_i` to verify authorization. If the user asked for the credit balance, then call `query_membership_and_credits`. Do not use a generation task as a connection test.
+3. Discover tools again and call only `who_am_i` (or `query_membership_and_credits` when `who_am_i` is omitted by host tool-namespace truncation) to verify authorization. If the user asked for the credit balance, then call `query_membership_and_credits`. Do not use a generation task as a connection test.
 4. Resume the original request after verification. If the host needs a new chat to refresh its tool catalog, explain why and provide the original brief for continuation. Do not claim authorization succeeded based only on installation, an enabled toggle, or the user returning to chat.
 
 In ChatGPT, use the plugin's native connection controls. Do not give terminal commands as ChatGPT sign-in instructions.
@@ -28,11 +28,13 @@ Do not substitute an API key, manually pasted token, custom callback, or an unre
 - Check whether Kling AI is installed, enabled, and connected. If it is disconnected or authorization is pending, follow the connection steps above. Do not infer authorization state from an empty tool list.
 - If the plugin is enabled and connected, refresh or reopen the current host and start a new chat only if needed to reload its tools. Reopen Codex for a Codex issue; reopen ChatGPT for a ChatGPT issue.
 - If tools remain missing, report a plugin loading or connection problem and the observed non-sensitive error. Keep the same China endpoint, `https://klingai.com/mcp/plugin`; do not switch regions, attach an unrelated app, edit credentials, or register another server.
-- A CLI server list is a diagnostic aid, not proof that a plugin connection works. A successful authenticated `who_am_i` response is the connection check.
+- A CLI server list is a diagnostic aid, not proof that a plugin connection works. A successful authenticated `who_am_i` response (or `query_membership_and_credits` when the host truncates trailing alphabetical tools such as `who_am_i`) is the connection check.
+- If earlier alphabetical tools (`file_upload`, `query_membership_and_credits`, `text_to_audio`) are exposed while trailing alphabetical tools (`text_to_video`, `voice_*`, `who_am_i`) are missing, the host truncated the plugin's tool namespace rather than dropping OAuth authorization. Do not misdiagnose this as gradual-rollout unavailability or ask the user to re-login or register a second server.
 
 ## 灰度放量或账号暂未开通
 
-- 若音频或音色工具（`text_to_audio`、`audio_edit`、`voice_*`）或 `omni_ref_video` 中的 `VOICE_ID` 输入未出现在完整的 `tools/list` / `who_am_i` 声明中、`who_am_i` 未返回该工具的可用模型，或服务端返回灰度、白名单或账号权限拒绝，请按灰度放量处理，不要误判为登录或授权失败。
+- 先区分宿主工具命名空间截断与账号灰度未开通：若 `who_am_i` 本身缺失但 `text_to_audio` 已暴露，请按[可灵 AI 音频生成与编辑](../../kling-ai-generate-audio/SKILL.md)的 `kling-audio-v1_0` 兜底规则执行；若 `voice_*` 工具也一并被宿主截断，如实说明当前宿主会话截断了插件尾部的 `voice_*` / `who_am_i` 工具（未上传素材、未提交收费任务），并提供纯 `text_to_audio` 或绑定已有 `voiceId` 的方案，不要误报账号未开通灰度。
+- 仅当 `who_am_i` 存在且音频或音色工具（`text_to_audio`、`audio_edit`、`voice_*`）或 `omni_ref_video` 中的 `VOICE_ID` 输入未出现在 `tools/list` / `who_am_i` 声明中、`who_am_i` 未返回该工具的可用模型，或服务端明确返回灰度、白名单或账号权限拒绝时，按灰度放量处理，不要误判为登录或授权失败。
 - 向用户说明该功能正在逐步放量、当前账号暂未开通，然后停止。不要要求重新登录、不要切换地区或渠道、不要重试，也不要调用 `feedback`。
 
 ## Parameter or specification validation
