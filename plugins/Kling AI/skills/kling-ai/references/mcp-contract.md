@@ -13,7 +13,7 @@ Call only tools that exist in the current tool list.
 ## Generation request
 
 - Generation tools use `model`, `arguments[]`, `inputs[]`, `rationale`, and `taskTraceId`.
-- Always pass a nonblank top-level `model` using the canonical ID returned by `who_am_i` for the selected tool, even if the tool's `required` list omits it.
+- Always pass a nonblank top-level `model` using the canonical ID returned by `who_am_i` for the selected tool (or `"kling-audio-v1_0"` when `who_am_i` is omitted by host tool-namespace truncation for an exposed `text_to_audio` or `audio_edit` call; see the [audio workflow](../../kling-ai-generate-audio/references/audio-workflows.md)), even if the tool's `required` list omits it.
 - Each `arguments[]` item is `{name, value}`. Supply each required argument once. When the model requires `prompt`, use a nonblank prompt unless it permits an empty value and that matches the user's intent. Encode values as strings when required by the live tool and use the selected model's declared resolution enum and conditions.
 - URL inputs use `{name, inputType, url}`; voice-ID inputs use `{name, inputType: "VOICE_ID", voiceId}` as described in the [audio workflow](../../kling-ai-generate-audio/references/audio-workflows.md). Supply every required slot for the selected model and use exact schema literals such as `URL` when declared. Use the [complete uploaded media reference](asset-workflows.md#local-media-uploads) for uploaded inputs.
 - `rationale` explains the user's objective and parameter choices. It does not replace the generation prompt.

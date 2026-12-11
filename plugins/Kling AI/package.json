@@ -1,6 +1,6 @@
 {
   "name": "kling-ai",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "Generate and edit images, video, and audio with Kling AI, and check your credits and task progress.",
