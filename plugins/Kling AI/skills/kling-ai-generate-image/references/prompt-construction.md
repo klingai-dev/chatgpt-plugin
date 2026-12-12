@@ -28,9 +28,10 @@ Assign roles before writing the creative prompt. Identity, product structure, co
 
 ## Exact text
 
+- For a new character or scene reference or a video first frame that needs no lettering, add `no text, no letters`. Skip this addition for verbatim prompts, requested copy, or real labels and logos that must remain visible.
 - Preserve user-provided copy verbatim.
 - When the user chooses to add text in post-production, leave space for the planned copy in a text-free base image.
-- When the user requests generated text, use the exact copy and follow any specified placement, hierarchy, language, or styling. For a title-only edit, add just the requested title and preserve existing labels. Restrict other text only when the user requests it. Check spelling and layout if you can inspect the result.
+- When the user requests generated text, use the exact copy and follow any specified placement, hierarchy, language, or styling. For a title-only edit, add just the requested title and preserve existing labels. Check spelling and layout if you can inspect the result.
 
 ## Connected image series
 

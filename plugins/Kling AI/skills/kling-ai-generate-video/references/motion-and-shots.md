@@ -7,6 +7,11 @@
 - Resolve material gaps, ambiguity, or conflicts from the brief and references first. Ask only when the user's intent is still unclear and would materially affect the result.
 - Edit only the words needed to resolve the issue, apply the requested change, or satisfy required reference syntax. When the user supplies a line that fits as written, append it verbatim and preserve the rest. For an ending beat, use the requested action, timing, and final position or state. Leave the intervening motion to the model unless the user specifies it.
 
+## On-screen text
+
+- Keep finished prompts verbatim unless the user asks for edits. For new prompts, omit unrequested captions. Have the video model render a requested short title (up to 6 Chinese characters or 3 words) once. Skip any local title overlay.
+- For requested verbatim dialogue subtitles, keep speech in audio instructions and use `no burned-in subtitles, clean frame` for the picture. Burn a single track only after frame inspection confirms no existing subtitles. If inspection or editing is unavailable, offer a separate subtitle file.
+
 ## Motion-first prompt order
 
 For a new prompt or a targeted addition, prioritize action and continuity. Use visible details such as lighting, material, depth of field, and composition to express abstract quality requests when they matter to the shot.

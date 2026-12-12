@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kling-ai",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "使用可灵 AI 创作图片、视频和音频，编辑参考图与专业音频作品，并查看灵感值和任务进度。",
   "author": {
     "name": "Kling AI",
