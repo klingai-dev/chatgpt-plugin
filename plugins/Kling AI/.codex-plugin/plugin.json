@@ -1,7 +1,7 @@
 {
-  "name": "kling-ai",
+  "name": "kling-ai-cn",
   "version": "1.2.2",
-  "description": "使用可灵 AI 创作图片、视频和音频，编辑参考图与专业音频作品，并查看灵感值和任务进度。",
+  "description": "创作和编辑图片、视频与音频，管理参考素材，并查询灵感值和任务进度。",
   "author": {
     "name": "Kling AI",
     "url": "https://klingai.com"
@@ -15,14 +15,13 @@
     "text-to-video",
     "image-to-video",
     "mcp",
-    "ChatGPT",
     "text-to-audio"
   ],
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Kling AI",
+    "displayName": "可灵",
     "shortDescription": "创作图片、视频和音频",
-    "longDescription": "使用可灵图片 4.0 文生图、编辑参考图或创作最高 8K 的连续组图。可灵 4.0 支持文生视频、首尾帧和中间关键帧，以及结合图片、视频、音频和主体的全能参考。可生成 3–30 秒的 720p 视频；符合条件的账号和模型支持 1080p 或 4K，并可选择 HDR。可灵 4.0 Flash 适合从文本、单张首帧或全能参考（图片、视频、主体）快速生成 3–20 秒的 720p 视频。两种全能参考模型均支持智能分镜，可选择生成同步声音或保留素材视频原声。动作控制可将已存动作或参考视频中的动作迁移到主体图片。可灵音频 1.0 可生成对白、音效与音乐。符合条件的专业模式作品可继续编辑并下载 MP3 或 WAV 四轨压缩包。可上传参考素材，管理主体、浏览动作库、查询灵感值和生成进度。生成会消耗已连接账号的灵感值，实际能力以该账号为准。",
+    "longDescription": "使用文本或参考图创作图片、编辑图片并生成连续组图。可从文本、图片、关键帧或全能参考生成 3–30 秒视频；符合条件的账号可使用 1080p、4K 或 HDR。可迁移已保存动作或参考视频中的动作。生成对白、音效与音乐。上传参考素材，管理主体、浏览动作库、查询灵感值和生成进度。符合条件的音频作品可编辑并下载 MP3 或 WAV 四轨压缩包。可用能力和设置取决于已连接的账号。",
     "developerName": "Kling AI",
     "category": "Creativity",
     "capabilities": [
@@ -34,14 +33,14 @@
     "privacyPolicyURL": "https://kling.ai/docs/privacy-policy",
     "termsOfServiceURL": "https://kling.ai/docs/user-policy",
     "defaultPrompt": [
-      "使用可灵图片 4.0 一次生成 3 张连续组图：同一只身穿复古宇航服的小熊猫依次从空间站出舱、掠过舷窗、转身望向蓝色地球。",
-      "使用可灵 4.0 生成一段 20 秒电影感视频：机甲战士从高空重砸地面，冲击波瞬间震开碎石与尘雾，镜头快速推近，充满力量感。",
-      "使用可灵 4.0 Flash，把我提供的运动鞋商品图作为首帧，生成一段 20 秒、720p 的视频。镜头缓慢绕过鞋身，最后停在鞋面细节上。"
+      "生成 3 张连续组图：同一只穿复古宇航服的小熊猫依次走出空间站、掠过舷窗、回望蓝色地球。",
+      "生成一段 20 秒电影感视频：机甲从高空重砸地面，冲击波震开碎石与尘雾，镜头快速推近。",
+      "以我提供的运动鞋图片为首帧，生成一段 20 秒、720p 视频，镜头缓慢环绕鞋身，最后停在鞋面细节。"
     ],
-    "composerIcon": "./assets/kling-logo.svg",
-    "logo": "./assets/kling-logo.svg",
-    "logoDark": "./assets/kling-logo.svg",
+    "composerIcon": "./assets/kling-logo.png",
+    "logo": "./assets/kling-logo.png",
+    "logoDark": "./assets/kling-logo.png",
     "supportURL": "https://kling.ai/quickstart/user",
-    "composerIconDark": "./assets/kling-logo.svg"
+    "composerIconDark": "./assets/kling-logo.png"
   }
 }
