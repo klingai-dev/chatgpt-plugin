@@ -52,6 +52,8 @@ If the link does not open a gallery entry in your VS Code setup, run **Chat: Ope
 
 ## Check the connection and start creating
 
+If you still see a 401 after sign-in or the tools are missing, [check the account region, OAuth and workspace permissions](https://klingai-developers.github.io/kling-ai-mcp/troubleshooting.html) before generating anything.
+
 1. Start with a read-only check.
 
    > Check my Kling AI connection and credit balance. Do not generate anything.
