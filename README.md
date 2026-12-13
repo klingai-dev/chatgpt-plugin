@@ -42,6 +42,8 @@ codex plugin add kling-ai@kling-ai
 
 ## 检查连接并开始创作
 
+如果登录后仍提示 401 或找不到可灵工具，请先[检查账号区域、OAuth 和工作区权限](https://klingai-developers.github.io/kling-ai-mcp/troubleshooting-zh.html)，无需提交生成任务。
+
 1. 先发一条只读请求确认授权和余额。
 
    > 请用可灵 AI 检查我的账号连接和可用灵感值，先不生成。
