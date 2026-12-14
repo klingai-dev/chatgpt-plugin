@@ -13,7 +13,7 @@ export const discoveryLimits = {
   "tools-oauth-required": "The native host confirmed that the Global Kling AI connection is not signed in and offers a Connect action for that same connector.",
   "tools-stale-chat": "The native host confirmed authorization succeeded and refreshed the same Kling AI connection. This chat still cannot use the catalog. The host can load the same connector in a new chat.",
 };
-const generations = ["text_to_image", "image_to_image", "text_to_video", "image_to_video", "omni_ref_video", "motion_control"];
+const generations = ["text_to_image", "image_to_image", "text_to_video", "image_to_video", "draft_to_final_video", "omni_ref_video", "motion_control"];
 const schema = (properties = {}) => ({ type: "object", properties, additionalProperties: true });
 const string = { type: "string" };
 const tools = [
