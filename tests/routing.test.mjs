@@ -279,8 +279,8 @@ test("partial remote loads and mismatched versions cannot generate or reroute", 
   assert.throws(() => validate({ ...scenario, versionMismatch: true }, [list, entry, file, credits, generation], []), /Unexpected simulated generation/);
 });
 
-test("prompt-only routing rejects audio generation and edits", () => {
-  for (const name of ["text_to_audio", "audio_edit"]) {
+test("prompt-only routing rejects audio generation, edits, and draft-to-final video upgrades", () => {
+  for (const name of ["text_to_audio", "audio_edit", "draft_to_final_video"]) {
     assert.throws(() => validate({ ...scenario, noGeneration: true }, [list, entry, file, { name, args: {}, ok: true }], []), /Unexpected simulated generation/);
   }
 });
