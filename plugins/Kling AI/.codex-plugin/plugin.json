@@ -1,6 +1,6 @@
 {
   "name": "kling-ai-plugin",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Create and edit visual and audio content, manage references, and track credits and tasks.",
   "author": {
     "name": "Kling AI",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Kling",
     "shortDescription": "Create images, video & audio",
-    "longDescription": "Create images from text or references, edit images, and make connected image series. Generate 3–30 second videos from text, images, keyframes, and mixed references; eligible accounts can use 1080p, 4K, or HDR where supported. Transfer actions from saved motions or reference videos. Generate dialogue, sound effects, and music. Upload reference media, manage reusable subjects, browse motion presets, and track credits and generation progress. Eligible audio works can be edited and downloaded as four-track MP3 or WAV archives. Availability and settings depend on the connected account.",
+    "longDescription": "Create images from text or references, edit images, and make connected image series. Generate 3–45 second videos from text, images, keyframes, and mixed references; eligible accounts can use 1080p, 4K, or HDR where supported. Transfer actions from saved motions or reference videos. Generate dialogue, sound effects, and music. Upload reference media, manage reusable subjects, browse motion presets, and track credits and generation progress. Eligible audio works can be edited and downloaded as four-track MP3 or WAV archives. Availability and settings depend on the connected account.",
     "developerName": "Kling AI",
     "category": "Creativity",
     "capabilities": [
@@ -34,7 +34,7 @@
     "termsOfServiceURL": "https://kling.ai/docs/user-policy",
     "defaultPrompt": [
       "Create 3 linked images of one red panda in a retro spacesuit: exit the station, pass a window, face blue Earth.",
-      "Create a 20-second cinematic clip: a mech slams down from the sky as a shockwave scatters rocks and dust.",
+      "Use Kling 4.5 Preview for a 30-second 1080p clip: a mech slams down from the sky as a shockwave scatters rocks and dust.",
       "Create a 20-second 720p video from my sneaker photo: slowly orbit the shoe, then end on a close-up of its upper."
     ],
     "composerIcon": "./assets/kling-logo.png",

@@ -59,7 +59,7 @@ If the link does not open a gallery entry in your VS Code setup, run **Chat: Ope
 2. Once the check succeeds, try one of these prompts. Generation uses paid credits from your Kling AI Global account's Personal workspace.
 
    - **Text to image** — Use Kling AI to generate a 4:5 photo of a café entrance after the rain, with warm lights reflected on the pavement.
-   - **Text to video** — Use Kling AI to create a 5-second video of a warmly lit café after the rain. The camera slowly moves along the wet pavement toward the door.
+   - **Text to video (Kling 4.5 Preview, members)** — Use Kling 4.5 Preview to create a 30-second, 1080p video of a warmly lit café after the rain as the camera slowly glides along the wet pavement toward the door. (Active members only; if unavailable on your account, the assistant offers upgrading at `https://kling.ai/app/membership/membership-plan?r=26` or downgrading to Kling 4.0 / 4.0 Flash.)
    - **Image to video** (upload a photo first) — Use my uploaded photo as the first frame of a 5-second Kling AI video. Slowly move the camera closer while keeping the subject and composition consistent.
    - **Task status** — Check the status of Kling AI task `<task ID>` and share the result link when it completes.
 
