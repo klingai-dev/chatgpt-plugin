@@ -35,9 +35,9 @@
         "privacyPolicyURL": "https://kling.ai/docs/privacy-policy",
         "termsOfServiceURL": "https://kling.ai/docs/user-policy",
         "defaultPrompt": [
-          "Create 3 linked images of one red panda in a retro spacesuit: exit the station, pass a window, face blue Earth.",
-          "Use Kling 4.5 Preview for a 30-second 1080p clip: a mech slams down from the sky as a shockwave scatters rocks and dust.",
-          "Create a 20-second 720p video from my sneaker photo: slowly orbit the shoe, then end on a close-up of its upper."
+          "Use Kling Image 4.0 to create 3 cinematic concept stills for a claymation explainer on Odysseus's journey.",
+          "Use Kling 4.5 Preview to create a cinematic explainer on the ancient Egyptian pyramids with narration, music, and SFX.",
+          "Use Kling 4.5 Preview to turn my uploaded outfit photo into a natural, realistic UGC video in a modern home."
         ],
         "composerIcon": "./assets/kling-logo.png",
         "logo": "./assets/kling-logo.png",
