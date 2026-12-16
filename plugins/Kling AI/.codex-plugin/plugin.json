@@ -33,9 +33,9 @@
     "privacyPolicyURL": "https://kling.ai/docs/privacy-policy",
     "termsOfServiceURL": "https://kling.ai/docs/user-policy",
     "defaultPrompt": [
-      "Use Kling Image 4.0 to create 3 cinematic concept stills for a claymation explainer on Odysseus's journey.",
       "Use Kling 4.5 Preview to create a cinematic explainer on the ancient Egyptian pyramids with narration, music, and SFX.",
-      "Use Kling 4.5 Preview to turn my uploaded outfit photo into a natural, realistic UGC video in a modern home."
+      "Use Kling 4.5 Preview to turn my uploaded outfit photo into a natural, realistic UGC video in a modern home.",
+      "Use Kling Image 4.0 to create 3 cinematic concept stills for a claymation explainer on Odysseus's journey."
     ],
     "composerIcon": "./assets/kling-logo.png",
     "logo": "./assets/kling-logo.png",
