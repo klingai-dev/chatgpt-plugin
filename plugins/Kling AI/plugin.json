@@ -35,9 +35,9 @@
         "privacyPolicyURL": "https://kling.ai/docs/privacy-policy",
         "termsOfServiceURL": "https://kling.ai/docs/user-policy",
         "defaultPrompt": [
-          "使用可灵图片 4.0 生成 3 张爆火中式天宫美学概念组图：云海宫阙、仙雾长阶与金殿日出。",
           "使用可灵 4.5 Preview 生成一条写实电影风的古埃及金字塔知识科普视频，同步生成旁白、背景乐和音效。",
-          "使用可灵 4.5 Preview 把我的穿搭图片生成一条自然逼真的电商 UGC 视频，女主在时尚现代的家里展示服装。"
+          "使用可灵 4.5 Preview 把我的穿搭图片生成一条自然逼真的电商 UGC 视频，女主在时尚现代的家里展示服装。",
+          "使用可灵图片 4.0 生成 3 张爆火中式天宫美学概念组图：云海宫阙、仙雾长阶与金殿日出。"
         ],
         "composerIcon": "./assets/kling-logo.png",
         "logo": "./assets/kling-logo.png",
