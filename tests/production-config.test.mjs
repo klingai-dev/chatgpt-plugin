@@ -32,6 +32,23 @@ test("plugin manifests share matching version and valid keyword limits", () => {
   assert.ok(codex.keywords.length <= 25);
 });
 
+test("portable plugin includes complete review cases for its single MCP server", () => {
+  const plugin = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/plugin.json"), "utf8"));
+  const mcp = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/mcp.json"), "utf8"));
+  assert.equal(Object.keys(mcp.mcpServers).length, 1);
+  const { positive, negative } = plugin.extensions["com.openai"].review.test_cases;
+  assert.equal(positive.length, 5);
+  assert.equal(negative.length, 3);
+  for (const item of [...positive, ...negative]) {
+    assert.ok(item.description.trim());
+    assert.ok(item.prompt.trim());
+  }
+  for (const item of positive) {
+    assert.ok(item.tools_triggered.trim());
+    assert.ok(item.expected_behavior.trim());
+  }
+});
+
 test("all four skills exist with matching frontmatter and openai.yaml", () => {
   const skillsDir = resolve(root, "plugins/Kling AI/skills");
   const actualSkills = readdirSync(skillsDir, { withFileTypes: true })

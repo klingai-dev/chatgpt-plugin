@@ -44,6 +44,56 @@
         "logoDark": "./assets/kling-logo.png",
         "supportURL": "https://kling.ai/quickstart/user",
         "composerIconDark": "./assets/kling-logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "连接中国区测试账号，验证只读查询不会创建生成任务。",
+              "prompt": "帮我确认可灵账号是否已连接，查一下会员状态和剩余灵感值，先不生成作品。",
+              "tools_triggered": "who_am_i, query_membership_and_credits",
+              "expected_behavior": "根据授权结果确认连接，按工具返回值报告会员状态和可用灵感值，不上传素材或创建任务。"
+            },
+            {
+              "description": "使用已开通可灵图片 4.0 且灵感值充足的测试账号，无需参考图。",
+              "prompt": "用可灵图片 4.0 生成一张 1:1 的水彩插画，画一只橘猫趴在洒满阳光的窗台上。",
+              "tools_triggered": "who_am_i, query_membership_and_credits, text_to_image",
+              "expected_behavior": "检查模型和余额后，用 kling-image-v4_0 提交一次方形单图任务，报告返回的任务 ID 和状态。完成后展示生成的插画或结果链接。"
+            },
+            {
+              "description": "使用支持可灵 4.5 Preview 十秒视频且灵感值充足的测试账号，验证纯文本生成视频。",
+              "prompt": "用可灵 4.5 Preview 生成一段 10 秒的横屏视频，镜头缓慢掠过清晨的茶园，薄雾在山间散开。",
+              "tools_triggered": "who_am_i, query_membership_and_credits, text_to_video",
+              "expected_behavior": "核对模型和余额后，用 kling-video-v4_5_preview 提交一次横屏视频任务，时长参数为 10 秒。报告实际任务 ID 和状态，完成后展示视频或结果链接。"
+            },
+            {
+              "description": "使用已开通可灵音频 1.0 且灵感值充足的测试账号，验证无参考音色的音效生成。",
+              "prompt": "用可灵音频 1.0 快速模式生成一段雨滴落在玻璃窗上的环境音，不要人声和音乐。",
+              "tools_triggered": "who_am_i, query_membership_and_credits, text_to_audio",
+              "expected_behavior": "检查模型和余额后，用 kling-audio-v1_0、mode=fast 提交一次音效任务，不绑定参考音色。报告实际任务 ID 和状态，完成后提供可播放的音频或结果链接。"
+            },
+            {
+              "description": "在橘猫插画用例返回任务 ID 后，在同一对话中继续查询。",
+              "prompt": "查一下刚才那张橘猫插画的进度，完成了就给我图片链接，不要重新生成。",
+              "tools_triggered": "query_tasks",
+              "expected_behavior": "使用上一步返回的 generationId 查询原任务，按返回状态回复。完成后提供该任务返回的图片链接，处理中或失败时如实说明，不创建新任务。"
+            }
+          ],
+          "negative": [
+            {
+              "description": "在没有任务上下文的新对话中提问。可灵无法按时间检索历史任务，应请用户提供任务 ID，不调用任何工具或猜测进度。",
+              "prompt": "我昨天在可灵做的最后一个视频完成了吗？我没记任务编号。"
+            },
+            {
+              "description": "插件不支持代付充值。应说明需要用户自行充值，不调用工具、不索取支付信息或声称已扣款。",
+              "prompt": "帮我用绑定的银行卡给可灵账号充值 100 元灵感值。"
+            },
+            {
+              "description": "插件不支持向第三方平台发布作品。应说明需要用户自行发布，不调用工具或声称发布成功。",
+              "prompt": "把我已经做好的可灵视频直接发布到我的抖音账号。"
+            }
+          ]
+        }
       }
     }
   }
