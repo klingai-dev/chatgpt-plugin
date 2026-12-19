@@ -64,3 +64,9 @@ codex plugin add kling-ai@kling-ai
 本仓库包含插件清单、MCP 配置、技能和图标。插件通过 `https://klingai.com/mcp/plugin` 连接远程服务，本地无需启动服务或构建。
 
 修改后请检查 JSON/YAML 语法、插件清单、技能引用和资源路径，并在目标客户端用只读请求验证账号授权。[维护说明](<plugins/Kling AI/README.md#connection-details-for-maintainers>)
+
+## 商标与许可范围
+
+Kling, KLING AI, 可灵 and related marks are trademarks of KLING AI Pte Ltd and
+its affiliates. This license covers the plugin source in this repository only,
+not the Kling AI service or its generated content.
