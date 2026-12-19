@@ -78,3 +78,9 @@ If the plugin is connected but its tools are missing, refresh the app or open a 
 This repository contains plugin manifests, MCP connection settings, skills, and icons. The plugin connects to the remote service at `https://kling.ai/mcp/plugin` and runs without a local server or build step.
 
 After editing, check JSON and YAML syntax, matching manifest metadata, skill references, and asset paths. Verify account authorization in the intended client with a read-only connection check. [Maintainer notes](<plugins/Kling AI/README.md#connection-details-for-maintainers>)
+
+## Trademark & License Scope
+
+Kling, KLING AI, 可灵 and related marks are trademarks of KLING AI Pte Ltd and
+its affiliates. This license covers the plugin source in this repository only,
+not the Kling AI service or its generated content.
