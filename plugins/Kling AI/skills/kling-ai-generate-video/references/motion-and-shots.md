@@ -24,7 +24,7 @@ For a new prompt or a targeted addition, prioritize action and continuity. Use v
 6. Lighting, color, lens character, and time-of-day mood.
 7. Continuity anchors such as identity, wardrobe, product structure, logo, architecture, and screen direction.
 8. Positive framing and clean-frame lock: phrase composition, headroom, and single-prop clarity in positive terms (avoid micro-negatives like "avoiding extra subjects / no extra prop / never crop" that backfire into duplicate artifacts); reserve `no burned-in subtitles, clean frame` strictly when captions are unrequested.
-9. Concrete native audio cues (when sound is desired): embed brief foley, ambient, or spoken cues directly in the flow (e.g., rain, crisp footsteps, blade ring) rather than generic mood labels.
+9. Concrete native audio & vocal directing (when sound is desired): embed brief foley, ambient, or spoken cues directly in the flow using acoustic analogies rather than generic mood labels. For dialogue, specify who speaks to whom, vocal texture, and emotional shift before the line—avoid flattening cues like "calm", "restrained", or "never shout".
 
 ## Camera choices
 
@@ -45,7 +45,7 @@ For continuous hand-object interaction, frame the action path so the hands and o
 
 - 5 seconds: one action and one camera movement.
 - 10 seconds: one action with setup and result, or two simple connected beats.
-- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s active-member default) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview`): plan a coherent multi-beat sequence only when the live model supports that duration. For 15–20s narrative or showcase clips, front-load the opening (`<=2s`), trigger the core climax by `~65%`, and reserve the final `3–4s` for closing payoffs (native title, backlit silhouette, or cliffhanger hold) so front-loaded preambles never clip the ending.
+- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s active-member default) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview`): plan a coherent multi-beat sequence only when the live model supports that duration. For `15–20s` clips, front-load the opening (`<=2s`), trigger the core climax by `~65%`, and reserve the final `3–4s` for closing payoffs (native title, backlit silhouette, or cliffhanger hold). For `25–45s` continuous multi-scene pieces on 4.5 Preview (up to `16,000` tokens), use structured scene blocks naming each segment's start/end, left/right blocking, carried-over prop/wardrobe/injury states, and vocal-emotion arcs to minimize splice points; for complex takes, pilot at `480p` (optionally `imageCount: 2–3` for VIP) and upscale the winning `workRef` via `draft_to_final_video` to `1080p`.
 
 For multiple shots, give each shot a duration, framing, one narrative task, subject action, camera movement, and continuity anchor. Shot durations must sum to the total duration. The full plan is still one generation submission.
 
