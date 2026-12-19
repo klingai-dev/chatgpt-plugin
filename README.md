@@ -1,5 +1,7 @@
 # Kling AI for ChatGPT and Codex
 
+> **🔥 Now Supporting Kling 4.5 Preview (Members & Non-Members)** — Single-shot **3–45s cinematic video** with **16K-token prompt adherence**, **native multilingual dialogue, lip-sync, stereo music & SFX**, **480p Draft Mode → 1080p Final upgrade**, **first/last-frame I2V**, and **multi-image reference** (where enabled in live `who_am_i`). Also includes **Kling Image 4.0**, **Kling 4.0 Omni-Ref**, **Kling Audio 1.0**, and **Motion Control**.
+
 Generate images, edit reference images, create videos and audio, and check credits and task progress from your chat. This branch (`main`) uses Kling AI Global accounts. For a China-region account, use the [`cn` branch](https://github.com/klingai-dev/chatgpt-plugin/tree/cn).
 
 For creative requests, including text-only plans, the plugin first discovers the available tools and checks the remote workflow catalog. If tool discovery is incomplete, it keeps the brief so work can resume when the connection is ready.

@@ -25,7 +25,7 @@ test("plugin manifests share matching version and valid keyword limits", () => {
   const pkg = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/package.json"), "utf8"));
   const portable = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/plugin.json"), "utf8"));
   const codex = JSON.parse(readFileSync(resolve(root, "plugins/Kling AI/.codex-plugin/plugin.json"), "utf8"));
-  assert.equal(pkg.version, "1.3.3");
+  assert.equal(pkg.version, "1.3.4");
   assert.equal(portable.version, pkg.version);
   assert.equal(codex.version, pkg.version);
   assert.ok(portable.keywords.length <= 25);
