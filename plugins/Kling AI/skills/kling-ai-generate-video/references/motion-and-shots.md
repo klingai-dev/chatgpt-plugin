@@ -23,7 +23,8 @@ For a new prompt or a targeted addition, prioritize action and continuity. Use v
 5. Environmental movement and physical effects.
 6. Lighting, color, lens character, and time-of-day mood.
 7. Continuity anchors such as identity, wardrobe, product structure, logo, architecture, and screen direction.
-8. Necessary constraints, such as avoiding extra subjects, distorted shapes, or unwanted text.
+8. Positive framing and clean-frame lock: phrase composition, headroom, and single-prop clarity in positive terms (avoid micro-negatives like "avoiding extra subjects / no extra prop / never crop" that backfire into duplicate artifacts); reserve `no burned-in subtitles, clean frame` strictly when captions are unrequested.
+9. Concrete native audio cues (when sound is desired): embed brief foley, ambient, or spoken cues directly in the flow (e.g., rain, crisp footsteps, blade ring) rather than generic mood labels.
 
 ## Camera choices
 
@@ -36,7 +37,7 @@ For a new prompt or a targeted addition, prioritize action and continuity. Use v
 - Handheld follow: urgency or UGC realism; specify the intended stability.
 - Whip pan: use only for a deliberate transition and name the final landing subject.
 
-When planning a five-second shot, default to one primary camera movement.
+When planning a five-second shot, default to one primary camera movement. During wide tracking or orbiting moves, describe light shafts and spatial atmosphere without hard-locking rigid background architectural silhouettes (such as a specific arch window frame) that warp mid-turn. When an ending requires a facial reaction or smile, explicitly script the closing orbit to a front-side close-up so the camera does not stall behind the subject.
 
 For continuous hand-object interaction, frame the action path so the hands and object stay visible through the final handoff or placement.
 
@@ -44,7 +45,7 @@ For continuous hand-object interaction, frame the action path so the hands and o
 
 - 5 seconds: one action and one camera movement.
 - 10 seconds: one action with setup and result, or two simple connected beats.
-- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s active-member default) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview`): plan a coherent multi-beat sequence only when the live model supports that duration.
+- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s active-member default) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview`): plan a coherent multi-beat sequence only when the live model supports that duration. For 15–20s narrative or showcase clips, front-load the opening (`<=2s`), trigger the core climax by `~65%`, and reserve the final `3–4s` for closing payoffs (native title, backlit silhouette, or cliffhanger hold) so front-loaded preambles never clip the ending.
 
 For multiple shots, give each shot a duration, framing, one narrative task, subject action, camera movement, and continuity anchor. Shot durations must sum to the total duration. The full plan is still one generation submission.
 
@@ -52,7 +53,7 @@ When a hand-object interaction crosses a cut, match the grip, object position, a
 
 ## Reference media
 
-- A start frame supplies the opening image for the video.
+- A start frame supplies the opening image for the video. For single-frame image-to-video, direct motion, physics, lighting shifts, and camera movement without redundantly re-describing static appearance already visible in the image. For high-motion text-only videos, route directly to `text_to_video` without inserting an unrequested static first frame that freezes opening motion.
 - An end frame guides the ending when the selected model supports it.
 - For ordered keyframes, describe the transition between successive supplied states. Settle into the final frame without overshooting or snapping back unless requested.
 - Use an identity reference to preserve facial features, apparent age, hair, wardrobe, proportions, and distinguishing features.
